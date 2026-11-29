@@ -1,4 +1,22 @@
 class MainClass {
+    public static void selectionSort(int arr[]) {
+        for (int i = 0; i < arr.length - 1; i++) {
+            int minPos = i;
+
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[minPos] > arr[j]) {
+                    minPos = j;
+                }
+            }
+
+            if (minPos != i) {
+                int temp = arr[minPos];
+                arr[minPos] = arr[i];
+                arr[i] = temp;
+            }
+        }
+    }
+
     public static void bubbleSort(int arr[]) {
         if (arr.length == 0 || arr.length == 1) {
             return;
@@ -32,7 +50,7 @@ class MainClass {
     public static void main(String args[]) {
         int arr[] = { 5, 4, 1, 3, 2 };
 
-        bubbleSort(arr);
+        selectionSort(arr);
         printArray(arr);
     }
 }
